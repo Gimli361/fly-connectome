@@ -1,0 +1,12 @@
+# Beyin modülü ve testler (Windows / Linux)
+brian2>=2.9
+numpy
+pandas
+pytest
+
+# PX4 bağlantısı (WSL / Linux). 4.x farklı bir API getiriyor → 3.x'e sabit.
+mavsdk<4
+
+# Gazebo Python bağlamaları pip'ten değil apt'ten gelir (Ubuntu 22.04):
+#   sudo apt install python3-gz-transport13 python3-gz-msgs10
+# pybullet sürümü (drone/) için: drone_kurulum.bat (conda)
