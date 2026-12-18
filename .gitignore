@@ -1,3 +1,23 @@
-connections_princeton.csv 
-connections_princeton.csv 
+# --- Büyük ham veri (FlyWire indirmeleri) ---
+connections_princeton.csv
+
+# --- Dış bağımlılıklar (kendi depolarından kurulur) ---
+gym-pybullet-drones/
+PX4-Autopilot/
+
+# --- Büyük çıktılar: video, Blender, uçuş logları, ham kayıtlar ---
+*.mp4
+*.blend
+*.blend1
+*.ulg
+kayit/
+log/
+logs/
+
+# --- Python / Jupyter / araçlar ---
+__pycache__/
+*.pyc
+.pytest_cache/
 .ipynb_checkpoints/
+.venv/
+venv/

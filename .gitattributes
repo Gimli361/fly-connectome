@@ -1,0 +1,7 @@
+# WSL'de çalışan dosyalar her zaman LF kalsın
+*.sh   text eol=lf
+*.sdf  text eol=lf
+*.config text eol=lf
+*.py   text eol=lf
+# Windows betikleri
+*.bat  text eol=crlf
