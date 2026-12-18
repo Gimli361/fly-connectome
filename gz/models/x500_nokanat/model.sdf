@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- x500 + 3 kamera (sol, ön, sağ). kamera.py ile aynı: 160×120, VFOV 75° → HFOV 91,3° (1,59363 rad).
+     Kameralar gövdenin 0,40 m üstünde: pervaneler ve kollar görüş alanına (aşağı 37,5°) girmesin. -->
+<sdf version='1.9'>
+  <model name='x500_nokanat'>
+    <include merge='true'>
+      <uri>model://x500</uri>
+    </include>
+    <link name='nokanat_goz'>
+      <pose relative_to='base_link'>0 0 0.40 0 0 0</pose>
+      <inertial>
+        <mass>0.01</mass>
+        <inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia>
+      </inertial>
+      <sensor name='kamera_sol' type='camera'>
+        <pose>0 0 0 0 0 1.5707963</pose>
+        <topic>nokanat/kamera/sol</topic>
+        <camera>
+          <horizontal_fov>1.59363</horizontal_fov>
+          <image><width>160</width><height>120</height><format>R8G8B8</format></image>
+          <clip><near>0.03</near><far>200</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <visualize>false</visualize>
+      </sensor>
+      <sensor name='kamera_on' type='camera'>
+        <pose>0 0 0 0 0 0</pose>
+        <topic>nokanat/kamera/on</topic>
+        <camera>
+          <horizontal_fov>1.59363</horizontal_fov>
+          <image><width>160</width><height>120</height><format>R8G8B8</format></image>
+          <clip><near>0.03</near><far>200</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <visualize>false</visualize>
+      </sensor>
+      <sensor name='kamera_sag' type='camera'>
+        <pose>0 0 0 0 0 -1.5707963</pose>
+        <topic>nokanat/kamera/sag</topic>
+        <camera>
+          <horizontal_fov>1.59363</horizontal_fov>
+          <image><width>160</width><height>120</height><format>R8G8B8</format></image>
+          <clip><near>0.03</near><far>200</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <visualize>false</visualize>
+      </sensor>
+    </link>
+    <joint name='nokanat_goz_joint' type='fixed'>
+      <parent>base_link</parent>
+      <child>nokanat_goz</child>
+    </joint>
+  </model>
+</sdf>
