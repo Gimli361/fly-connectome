@@ -4,9 +4,10 @@
 <sdf version="1.9">
   <world name="nokanat">
     <physics type="ode">
-      <max_step_size>0.004</max_step_size>
+      <!-- 1 ms: beyin adımı (5 ms) ve kameralar (200 Hz) fizik adımına tam bölünsün -->
+      <max_step_size>0.001</max_step_size>
       <real_time_factor>1.0</real_time_factor>
-      <real_time_update_rate>250</real_time_update_rate>
+      <real_time_update_rate>1000</real_time_update_rate>
     </physics>
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>

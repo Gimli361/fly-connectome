@@ -10,8 +10,10 @@ from gz.msgs10.pose_v_pb2 import Pose_V
 from gz.msgs10.boolean_pb2 import Boolean
 from gz.msgs10.twist_pb2 import Twist
 from gz.msgs10.clock_pb2 import Clock
+from gz.msgs10.world_control_pb2 import WorldControl
 
 KAMERALAR = ['sol', 'on', 'sag']
+FIZIK_ADIM = 0.001   # gz/worlds/nokanat.sdf max_step_size (5 ms = 5 adım, kameralar 200 Hz)
 
 
 def _zaman(st):
@@ -87,6 +89,36 @@ class Gazebo:
             if r is not None and r is not False: return r
             time.sleep(adim)
         raise TimeoutError('Gazebo verisi gelmedi (PX4 + nokanat dünyası açık mı?)')
+
+    # ---------- zaman kontrolü (lockstep: PX4 de Gazebo saatini bekler) ----------
+    def _kontrol(self, **alan):
+        w = WorldControl()
+        for k, v in alan.items(): setattr(w, k, v)
+        ok, cevap = self.node.request(f'/world/{self.dunya}/control', w, WorldControl, Boolean, 2000)
+        if not (ok and cevap.data): raise RuntimeError(f'world control başarısız: {alan}')
+
+    def duraklat(self, durak=True):
+        self._kontrol(pause=durak)
+        if durak: time.sleep(0.05)
+
+    def adimla(self, n, zaman_asimi=10.0):
+        """Duraklatılmış dünyayı n fizik adımı ilerlet ve saatin gelmesini bekle."""
+        hedef = self.saat + n*FIZIK_ADIM - 1e-7
+        self._kontrol(pause=True, multi_step=int(n))
+        self.bekle(lambda: self.saat >= hedef, zaman_asimi, adim=0.0002)
+
+    def hizala(self, azami=20):
+        """1 ms'lik adımlarla, üç kameranın da tam şimdiki zamanda kare ürettiği ana gel (5 ms ızgarası)."""
+        for _ in range(azami):
+            with self.kilit:
+                if len(self.kare) == 3 and all(abs(t - self.saat) < 1e-6 for t, _ in self.kare.values()): return self.saat
+            self.adimla(1); time.sleep(0.03)
+        raise RuntimeError('kameralar hizalanamadı')
+
+    def kare_bekle(self, zaman_asimi=10.0):
+        """Şimdiki sim zamanına ait üç kareyi bekle."""
+        t = self.saat
+        return self.bekle(lambda: self.goruntuler(en_erken=t - 1e-6), zaman_asimi, adim=0.0002)
 
     # ---------- tehdit ----------
     def tehdit_konumla(self, xyz):

@@ -29,6 +29,8 @@ def olc(g, hedef=None, bekle_s=0.10):
 
 
 def main():
+    yontem = sys.argv[1] if len(sys.argv) > 1 else 'kapsama'   # kapsama | esik
+    print('yöntem:', yontem)
     g = Gazebo()
     print('Gazebo bekleniyor...'); g.bekle(lambda: g.drone() is not None and g.kare_zamani() is not None, 30)
 
@@ -41,7 +43,7 @@ def main():
     satirlar = []
     # yanlış alarm: tehdit yokken
     goruntu, kon, R = olc(g, None)
-    th, az, el, n = kamera_olc(goruntu)
+    th, az, el, n = kamera_olc(goruntu, yontem)
     print(f'tehdit yok: θ_kam = {th:.2f}°, koyu piksel {n}')
     satirlar.append(dict(phi=np.nan, uzaklik=np.nan, th_ger=0.0, th_kam=th, az_ger=np.nan, az_kam=az, el_ger=np.nan, el_kam=el,
                          d_th=th, d_yon=np.nan, koyu_piksel=n))
@@ -54,7 +56,7 @@ def main():
             goruntu, kon2, R2 = olc(g, hedef)
             tg = g.tehdit()
             thg, azg, elg, uzg = geometrik_olc(kon2, R2, tg)
-            thk, azk, elk, n = kamera_olc(goruntu)
+            thk, azk, elk, n = kamera_olc(goruntu, yontem)
             dyon = yon_farki(azg, elg, azk, elk) if n else np.nan
             satirlar.append(dict(phi=phi, uzaklik=round(uzg, 3), th_ger=thg, th_kam=thk, az_ger=azg, az_kam=azk, el_ger=elg, el_kam=elk,
                                  d_th=thk - thg, d_yon=dyon, koyu_piksel=n))
@@ -64,7 +66,8 @@ def main():
                 png_yaz(KOK/'sonuclar'/'a3_kameralar_sol60_3m.png', np.concatenate([goruntu[k] for k in KAMERALAR], 1))
     g.tehdit_sakla()
 
-    d = pd.DataFrame(satirlar); yol = KOK/'sonuclar'/'a3_kamera_dogrulama.csv'; d.to_csv(yol, index=False)
+    d = pd.DataFrame(satirlar); d['yontem'] = yontem
+    yol = KOK/'sonuclar'/f'a3_kamera_dogrulama{"" if yontem == "esik" else "_" + yontem}.csv'; d.to_csv(yol, index=False)
     k = d[(d.phi == 60) & (d.uzaklik.round(1) == 3.0)].iloc[0]
     ok = abs(k.d_th) <= 1 and k.d_yon <= 3
     print(f'\nKABUL (3 m, soldan 60°): Δθ = {k.d_th:+.2f}° (≤ 1), yön farkı = {k.d_yon:.2f}° (≤ 3) → {"GEÇTİ" if ok else "KALDI"}')

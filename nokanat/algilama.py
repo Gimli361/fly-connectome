@@ -24,13 +24,32 @@ for _ad, _yaw in KAM_YAW.items():
     MASKE[_ad] = np.abs((az - _yaw + 180) % 360 - 180) <= 45       # çakışan bölge tek kameraya
 
 
-def kamera_olc(goruntuler, esik=ESIK):
-    """{ad: HxWx3} → (θ derece, az, el, koyu piksel sayısı). Cisim yoksa θ = 0."""
+def _yerel_max(a, p):
+    """p×p kayan pencere maksimumu (ayrılabilir: önce satır, sonra sütun)."""
+    h = p//2; sw = np.lib.stride_tricks.sliding_window_view
+    a = sw(np.pad(a, ((0, 0), (h, h)), mode='edge'), p, axis=1).max(-1)
+    return sw(np.pad(a, ((h, h), (0, 0)), mode='edge'), p, axis=0).max(-1)
+
+
+def piksel_agirligi(gri, yontem='kapsama', esik=ESIK, pencere=41, kapi=0.6):
+    """Her pikselin cisme ait olma ağırlığı (0–1).
+    esik: gri < esik → 1 (kenardaki yarı dolu pikseller sayılmaz → θ küçük çıkar).
+    kapsama: yerel arka plana (pencere içi en parlak) göre karanlık oranı; kenar pikselleri kısmen sayılır.
+    Büyük karanlık bölgeler (gölge, zemin) kendi yerel arka planlarıyla kıyaslandığından sayılmaz."""
+    if yontem == 'esik': return (gri < esik).astype(float)
+    bg = np.maximum(_yerel_max(gri, pencere), 1.0)
+    w = np.clip(1 - gri/bg, 0, 1)
+    w[gri >= kapi*bg] = 0
+    return w
+
+
+def kamera_olc(goruntuler, yontem='kapsama', esik=ESIK):
+    """{ad: HxWx3} → (θ derece, az, el, cisim piksel sayısı). Cisim yoksa θ = 0."""
     toplam_om, yon, n = 0.0, np.zeros(3), 0
     for ad, img in goruntuler.items():
-        koyu = (img.mean(-1) < esik) & MASKE[ad]
-        if koyu.any():
-            om = OMEGA[koyu]; toplam_om += om.sum(); yon += (ISIN[ad][koyu]*om[:, None]).sum(0); n += int(koyu.sum())
+        w = piksel_agirligi(img.mean(-1), yontem, esik)*MASKE[ad]
+        if w.any():
+            om = OMEGA*w; toplam_om += om.sum(); yon += (ISIN[ad]*om[..., None]).sum((0, 1)); n += int((w > 0).sum())
     if toplam_om == 0: return 0.0, 0.0, 0.0, 0
     theta = 2*np.degrees(np.arccos(max(1 - toplam_om/(2*np.pi), -1)))   # Ω = 2π(1 − cos(θ/2))
     yon /= np.linalg.norm(yon)
