@@ -86,7 +86,10 @@ Aynı nöronlar ve aynı sinaps sayıları, yalnızca kablolama farklı: doğru 
 |---|---|
 | Beyin modülü (`nokanat/`) | Orijinal pybullet koduyla aynı tohumda **bit bit aynı**: soldan 60°, 10 m/s → `SAĞ`, 312,9 ms kala, tüm DN spike sayıları eşit |
 | PX4 kontrolü | Kalkış 1,93 m → `SAĞ` komutundan 1,16 s sonra 2 m yanal, en yüksek yanal hız 3,5 m/s |
-| Gazebo kameraları | 3 m, soldan 60°: θ hatası −0,42° (sınır 1°), yön hatası 0,00° (sınır 3°); 21 konumda azimut hatası ≤ 0,19° |
+| Gazebo kameraları | 3 m, soldan 60°: θ hatası −0,27° (sınır 1°), yön hatası 0,01° (sınır 3°); 21 konumda azimut hatası ≤ 0,19° |
+| Kapalı döngü (Aşama 4) | Gazebo duraklatılıp 5 ms adımlanıyor (PX4 lockstep). Soldan 60°, 10 m/s, k = 12 → `SAĞ`, 302–308 ms kala (pybullet 308 ms; kabul ±50 ms). Brian2 tek-`run` döngüsü: adım başına 113 → 13,7 ms |
+| Kaçış fiziği | 2 kg x500 karardan sonraki ~300 ms'de ancak 0,1–0,2 m yol alabiliyor: 10 m/s sınırda; 5 m/s'de kaçış 1,1–1,3 m payla başarılı (çevik PX4 + tehdide dik + yukarı kaçış) |
+| k taraması (Aşama 5a, 36 deneme) | Verilen kararların **25/25'i doğru yönde**. k = 1'de karar yok; k = 12'de kaçış 5 m/s 3/3, 10 m/s 2/3, 20 m/s 0/3 |
 
 Ayrıntılı ilerleme notları: [`docs/ilerleme.md`](docs/ilerleme.md). Plan: [`PLAN_windows_px4.md`](PLAN_windows_px4.md).
 
@@ -97,8 +100,11 @@ Ayrıntılı ilerleme notları: [`docs/ilerleme.md`](docs/ilerleme.md). Plan: [`
 - [x] **Aşama 0–1:** WSL2 + PX4 SITL + Gazebo Harmonic
 - [x] **Aşama 2:** simülatörden bağımsız beyin modülü + PX4 offboard kontrolü
 - [x] **Aşama 3:** Gazebo'da tehdit küresi ve 3 kameralı x500
-- [ ] **Aşama 4:** kapalı döngü (kamera → beyin → PX4), gerçek zamanlılık ölçümü
-- [ ] **Aşama 5:** deneyler: k taraması, karıştırılmış ağlar, optik akış, duvar senaryosu, basit kural ile karşılaştırma, çoklu tohum, rüzgar
+- [x] **Aşama 4:** kapalı döngü (kamera → beyin → PX4), gerçek zamanlılık ölçümü, kaçışı hızlandırma (çevik PX4, dik + yukarı kaçış)
+- [ ] **Aşama 5:** deneyler
+  - [x] 5a k taraması (k = 1, 3, 6, 12 × 5/10/20 m/s × −60°/0°/+60°)
+  - [ ] 5b karıştırılmış ağlar (kamera) — betik hazır, yarıda bırakıldı
+  - [ ] 5c optik akış / θ yanlılığı, 5d duvar, 5e basit kural ile karşılaştırma, 5f çoklu tohum, 5g rüzgar
 - [ ] **Aşama 6:** Blender ile sinematik videolar
 - [ ] **Aşama 7:** sunum
 
@@ -114,6 +120,9 @@ fly-connectome/
 │   ├── algilama.py           #   kamera (katı açı) ve geometrik algılama
 │   ├── gz_arayuz.py          #   Gazebo: kameralar, gerçek pozlar, tehdit hareketi
 │   ├── px4_kontrol.py        #   MAVSDK: kalkış, offboard, kaçış komutları
+│   ├── px4_mavlink.py        #   pymavlink: hız + ivme setpoint'leri, parametre profilleri, kaçış yönü
+│   ├── kapali_dongu.py       #   tek deneme: Gazebo adımı → algılama → Beyin → PX4, 10 ms kayıt
+│   ├── karisik.py            #   karıştırılmış ağ kontrolleri
 │   └── veri/                 #   devre ve alıcı alan CSV'leri
 ├── gz/
 │   ├── models/x500_nokanat/  # x500 + 3 kamera (sol, ön, sağ)
@@ -184,6 +193,13 @@ bash betikler/px4_baslat.sh
 
 # 3) Kamera algılama doğrulaması (drone yerde, tehdit 2/3/5 m'de)
 ~/nokanat-venv/bin/python betikler/a3_kamera_dogrulama.py
+
+# 4) Kapalı döngü kabul denemesi (algilama:profil:kacis:ivme_ff[:hiz])
+~/nokanat-venv/bin/python betikler/a4_kapali_dongu.py geometri:cevik:dik+yukari:12
+
+# 5) Aşama 5 deneyleri (a | b | f): simülatörü kendisi görüntüsüz başlatır (1. adıma gerek yok),
+#    Gazebo bellek sızıntısı yüzünden her 10 denemede yeniden başlatır, kaldığı yerden sürer
+bash betikler/a5_calistir.sh a
 ```
 
 Beyni doğrudan kullanmak:
