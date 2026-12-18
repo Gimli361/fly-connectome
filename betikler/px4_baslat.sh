@@ -17,4 +17,4 @@ if [ -n "$acik" ] && [ "$acik" != "nokanat" ]; then
 fi
 
 cd "$PX4/build/px4_sitl_default/rootfs"
-PX4_SYS_AUTOSTART=4001 PX4_SIM_MODEL=gz_x500_nokanat PX4_GZ_WORLD=nokanat GZ_IP=127.0.0.1 exec ../bin/px4
+PX4_SYS_AUTOSTART=4001 PX4_SIM_MODEL=gz_x500_nokanat PX4_GZ_WORLD=nokanat GZ_IP=127.0.0.1 exec ../bin/px4 "$@"   # "-d": konsolsuz (arka plan)
