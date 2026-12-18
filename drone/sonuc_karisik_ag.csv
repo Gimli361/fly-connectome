@@ -1,0 +1,57 @@
+phi,hiz,k,algilama,genisleme,esik_gen,tau_thd,kacirma,uzaklas,komut,t_komut,kalan_ms,carpti,en_yakin_m,n_DNp01 left,n_DNp01 right,n_DNp03 left,n_DNp03 right,n_DNp07 left,n_DNp07 right,senaryo,kosul,ag_tohum
+-60,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.3350000000000002,760.7992326151883,False,2.354094380696518,0,11,30,18,5,2,çarpışma,Gerçek,0
+60,5,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.3850000000000002,710.7992326151883,False,2.118481141952785,11,3,19,16,5,2,çarpışma,Gerçek,0
+0,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2350000000000001,312.8996163075941,False,0.6410360431587022,4,11,18,18,17,10,çarpışma,Gerçek,0
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Gerçek,0
+-60,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.5000000000000003,595.7992326151882,False,1.5856877352157892,8,9,9,10,0,0,çarpışma,Tümü karışık,1
+60,5,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759505,0,2,9,7,0,0,çarpışma,Tümü karışık,1
+0,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2350000000000001,312.8996163075941,False,0.6410360431587022,8,6,14,14,1,0,çarpışma,Tümü karışık,1
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,1
+-60,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.5850000000000004,510.7992326151882,False,1.2498041031160867,5,2,7,6,0,0,çarpışma,Tümü karışık,2
+60,5,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759505,2,0,7,7,0,0,çarpışma,Tümü karışık,2
+0,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2250000000000001,322.8996163075941,False,0.6768060325480884,10,7,13,19,0,1,çarpışma,Tümü karışık,2
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,2
+-60,5,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.5850000000000004,510.7992326151882,False,0.3843254181250302,10,1,12,13,1,0,çarpışma,Tümü karışık,3
+60,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.5500000000000004,545.7992326151882,False,0.4178886730192553,0,9,7,16,0,0,çarpışma,Tümü karışık,3
+0,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2450000000000001,302.8996163075941,False,0.6066180065323417,6,8,15,15,0,1,çarpışma,Tümü karışık,3
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,3
+-60,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.2800000000000001,815.7992326151884,False,2.615241036774248,3,15,26,12,0,3,çarpışma,DN girişleri karışık,1
+60,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2900000000000001,805.7992326151885,False,2.234034835126668,36,0,24,0,4,0,çarpışma,DN girişleri karışık,1
+0,10,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.105,442.89961630759416,False,0.7525321241077433,14,20,17,19,7,5,çarpışma,DN girişleri karışık,1
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,DN girişleri karışık,1
+-60,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2750000000000001,820.7992326151883,False,2.279659200788642,0,54,0,28,0,5,çarpışma,DN girişleri karışık,2
+60,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2800000000000001,815.7992326151884,False,2.264516552879879,33,0,28,0,6,0,çarpışma,DN girişleri karışık,2
+0,10,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.1,447.8996163075942,False,0.770995909478876,14,23,21,16,11,9,çarpışma,DN girişleri karışık,2
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,DN girişleri karışık,2
+-60,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2800000000000001,815.7992326151884,False,2.264516552879879,0,45,0,34,0,8,çarpışma,DN girişleri karışık,3
+60,5,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.2850000000000001,810.7992326151884,False,2.5914223143946566,16,19,7,27,0,3,çarpışma,DN girişleri karışık,3
+0,10,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.115,432.8996163075942,False,0.7161230926833043,17,19,18,22,10,7,çarpışma,DN girişleri karışık,3
+0,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,1,0,0,0,uzaklaşan,DN girişleri karışık,3
+0,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.3950000000000002,700.7992326151882,False,1.8987618708564944,8,18,28,28,26,18,çarpışma,Gerçek,0
+-60,10,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.2050000000000001,342.8996163075942,False,0.3401680235671174,1,13,3,19,0,1,çarpışma,Gerçek,0
+60,10,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.2400000000000001,307.89961630759416,False,0.2595419779871107,7,3,12,5,4,0,çarpışma,Gerçek,0
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Gerçek,0
+0,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.4250000000000002,670.7992326151882,False,1.7986635056461442,14,13,25,26,2,0,çarpışma,Tümü karışık,1
+-60,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.2650000000000001,282.89961630759416,False,0.5389778859824189,5,4,6,6,0,0,çarpışma,Tümü karışık,1
+60,10,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759393,0,0,5,5,0,0,çarpışma,Tümü karışık,1
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,1
+0,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.3900000000000002,705.7992326151883,False,1.5489483020017372,18,11,20,29,0,0,çarpışma,Tümü karışık,2
+-60,10,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759393,3,1,5,4,0,0,çarpışma,Tümü karışık,2
+60,10,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759393,1,1,3,5,0,0,çarpışma,Tümü karışık,2
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,2
+0,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.4750000000000003,620.7992326151881,False,1.6283861912278863,8,12,23,21,0,2,çarpışma,Tümü karışık,3
+-60,10,12,kamera,True,3,0.02,0.0,False,,,,True,0.2289961630759393,4,1,5,6,0,0,çarpışma,Tümü karışık,3
+60,10,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.2500000000000001,297.89961630759416,True,0.2418481138003186,0,3,5,6,0,0,çarpışma,Tümü karışık,3
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,Tümü karışık,3
+0,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.3800000000000002,715.7992326151883,False,1.9481595632211703,29,37,30,33,13,16,çarpışma,DN girişleri karışık,1
+-60,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.155,392.8996163075943,False,0.9462387514659416,0,24,0,14,0,1,çarpışma,DN girişleri karışık,1
+60,10,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.19,357.89961630759416,False,0.3774686433003981,18,0,17,0,5,0,çarpışma,DN girişleri karışık,1
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,DN girişleri karışık,1
+0,5,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.165,930.7992326151884,False,2.5919337499793427,21,46,43,32,21,18,çarpışma,DN girişleri karışık,2
+-60,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.145,402.8996163075943,False,0.9876674393862565,0,27,0,14,0,2,çarpışma,DN girişleri karışık,2
+60,10,12,kamera,True,3,0.02,0.0,False,SAĞA KAÇ,0.185,362.89961630759416,False,0.3899370949149826,18,0,16,0,5,0,çarpışma,DN girişleri karışık,2
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,DN girişleri karışık,2
+0,5,12,kamera,True,3,0.02,0.0,False,SOLA KAÇ,0.3800000000000002,715.7992326151883,False,1.5820948653469944,31,35,26,34,16,18,çarpışma,DN girişleri karışık,3
+-60,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.155,392.8996163075943,False,0.9462387514659416,0,24,0,17,0,2,çarpışma,DN girişleri karışık,3
+60,10,12,kamera,True,3,0.02,0.0,False,FREN/YÜKSEL,0.15,397.8996163075943,False,0.9669991491807068,24,0,16,0,2,0,çarpışma,DN girişleri karışık,3
+60,5,12,kamera,True,3,0.02,0.0,True,,,,False,1.0,0,0,0,0,0,0,uzaklaşan,DN girişleri karışık,3

@@ -1,0 +1,23 @@
+phi,hiz,k,algilama,genisleme,kacirma,uzaklas,komut,t_komut,kalan_ms,carpti,en_yakin_m,n_DNp01 left,n_DNp01 right,n_DNp03 left,n_DNp03 right,n_DNp07 left,n_DNp07 right,senaryo
+-60,5,12,kamera,True,0.0,False,SOLA KAÇ,0.3650000000000002,730.7992326151884,False,2.212498656827731,0,8,11,14,0,0,A_carpisma
+60,5,12,kamera,True,0.0,False,SAĞA KAÇ,0.4750000000000003,620.7992326151882,False,1.7001545592658345,8,0,12,3,2,1,A_carpisma
+0,10,12,kamera,True,0.0,False,FREN/YÜKSEL,0.2550000000000001,292.89961630759416,False,0.5723725903847691,1,7,11,12,9,4,A_carpisma
+0,10,6,kamera,True,0.5,False,FREN/YÜKSEL,0.4250000000000002,131.12269695317693,False,0.5170431268247859,8,3,15,6,9,5,B_iskalama
+0,10,6,kamera,True,2.0,False,,,,False,2.000110287250564,0,0,1,0,0,0,B_iskalama
+60,10,6,kamera,True,1.0,False,SAĞA KAÇ,0.4600000000000003,125.81884286256124,False,1.00159125848955,3,0,9,0,0,0,B_iskalama
+0,10,12,kamera,True,0.5,False,FREN/YÜKSEL,0.2500000000000001,301.7478572410101,False,0.7730367323366193,4,5,15,9,12,5,B_iskalama
+0,10,12,kamera,True,2.0,False,SAĞA KAÇ,0.3600000000000002,267.1065672386034,False,2.03745970301899,8,0,16,2,10,1,B_iskalama
+60,10,12,kamera,True,1.0,False,,,,False,1.0002205562602349,2,0,6,0,0,0,B_iskalama
+0,5,6,kamera,True,0.0,True,,,,False,1.0,0,0,0,0,0,0,C_uzaklasan
+0,5,12,kamera,True,0.0,True,,,,False,1.0,0,0,0,0,0,0,C_uzaklasan
+0,5,12,kamera,True,0.0,False,SAĞA KAÇ,0.4900000000000003,605.7992326151882,False,1.2231642146897148,2,6,10,9,8,4,A_carpisma
+-60,10,12,kamera,True,0.0,False,SOLA KAÇ,0.2500000000000001,297.89961630759416,True,0.2488043555521946,0,11,0,17,0,1,A_carpisma
+60,10,12,kamera,True,0.0,False,SAĞA KAÇ,0.2650000000000001,282.89961630759416,True,0.2408979546174648,6,0,11,0,1,0,A_carpisma
+0,10,6,kamera,True,1.0,False,SAĞA KAÇ,0.4300000000000002,149.41416324615838,False,1.00714635070624,5,1,8,2,4,1,B_iskalama
+60,10,6,kamera,True,0.5,False,SAĞA KAÇ,0.4350000000000003,121.68436923469946,False,0.503738373939048,5,0,6,0,0,0,B_iskalama
+60,10,6,kamera,True,2.0,False,,,,False,2.000110287250564,0,0,0,0,0,0,B_iskalama
+0,10,12,kamera,True,1.0,False,SAĞA KAÇ,0.2750000000000001,289.2358690477772,False,1.159034210008301,6,5,18,9,14,5,B_iskalama
+60,10,12,kamera,True,0.5,False,SAĞA KAÇ,0.3000000000000001,252.44224728911075,False,0.5837812315078091,4,0,6,0,1,0,B_iskalama
+60,10,12,kamera,True,2.0,False,,,,False,2.000110287250564,2,0,6,0,0,0,B_iskalama
+60,5,6,kamera,True,0.0,True,,,,False,1.0,0,0,0,0,0,0,C_uzaklasan
+60,5,12,kamera,True,0.0,True,,,,False,1.0,0,0,0,0,0,0,C_uzaklasan
