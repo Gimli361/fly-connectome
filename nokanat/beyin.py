@@ -1,6 +1,6 @@
 # FlyWire kaçış devresi (659 nöron, LIF, Brian2) — simülatörden bağımsız beyin
 import numpy as np
-from brian2 import (NeuronGroup, Synapses, PoissonGroup, SpikeMonitor, Network,
+from brian2 import (NeuronGroup, Synapses, PoissonGroup, SpikeMonitor, Network, network_operation,
                     mV, ms, Hz, second, seed, prefs, BrianLogger)
 from .devre import BAG, N, IDX, GIRIS, DN
 from .giris import LAMBDA_0, GirisIsleyici, noron_hizlari, olcekle
@@ -60,11 +60,37 @@ class Beyin:
         dt = dt or self.dt
         self.P.rates = noron_hizlari(th_in, thd, az, el, self.genisleme, self.esik_gen)*Hz
         self.net.run(dt*second, namespace=NS)
-        if self.karar is None:
-            self.karar = karar_ver(self.spike_zamanlari())
-            if self.karar: self.t_karar = self.t   # adımın başı (pybullet sürümündeki t_komut)
+        self._karar_guncelle()   # t_karar = adımın başı (pybullet sürümündeki t_komut)
         self.t += dt
         return self.komut
+
+    def calistir(self, kaynak, sure_max=5.0):
+        """Hızlı kapalı döngü: ağ tek bir run() içinde akar, her dt'de kaynak(beyin) çağrılır.
+        kaynak (θ, az, el) döndürür ya da None (dur). Karar, kaynak çağrılmadan önce güncellenir
+        (beyin.karar / beyin.komut). Sonuç, adim() döngüsüyle birebir aynıdır; run() başına
+        hazırlık maliyeti (~100 ms) yalnız bir kez ödenir."""
+        dt = self.dt; durum = {'ilk': True, 'durdu': False}
+
+        @network_operation(dt=dt*second, when='start')
+        def _adim(t):
+            if durum['durdu']: return
+            if durum['ilk']: durum['ilk'] = False
+            else: self._karar_guncelle(); self.t += dt      # önceki adımın sonu
+            g = kaynak(self)
+            if g is None: durum['durdu'] = True; self.net.stop(); return
+            th_in, thd = self.giris(g[0], dt)
+            self.P.rates = noron_hizlari(th_in, thd, g[1], g[2], self.genisleme, self.esik_gen)*Hz
+
+        self.net.add(_adim)
+        try: self.net.run(sure_max*second, namespace=NS)
+        finally: self.net.remove(_adim)
+        if not durum['durdu']: self._karar_guncelle(); self.t += dt   # süre bitti: son adımın kararı
+        return self.komut
+
+    def _karar_guncelle(self):
+        if self.karar is None:
+            self.karar = karar_ver(self.spike_zamanlari())
+            if self.karar: self.t_karar = self.t
 
     def spike_zamanlari(self):
         """DN spike zamanları (ms, ağ zamanı)."""

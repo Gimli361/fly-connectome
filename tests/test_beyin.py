@@ -37,6 +37,39 @@ def surucu(beyin, phi, hiz, r=0.10, R=0.15, theta_bas=2.0, Z0=1.5, DT=0.005):
                 carpti=carpti, **{f'n_{k}': v for k, v in beyin.spike_sayilari().items()})
 
 
+def surucu_hizli(beyin, phi, hiz, r=0.10, R=0.15, theta_bas=2.0, Z0=1.5, DT=0.005):
+    """surucu() ile aynı senaryo, Beyin.calistir (tek run + geri çağırma) ile."""
+    yon = np.array([np.cos(np.radians(phi)), np.sin(np.radians(phi)), 0])
+    D0 = r/np.tan(np.radians(theta_bas/2)); poz = np.array([0, 0, Z0], dtype=float)
+    bas, hizv = poz + yon*D0, -yon*hiz
+    d = dict(t=0.0, kalan=None, carpti=False, son_uz=None)
+
+    def kaynak(b):
+        if b.karar is not None and d['kalan'] is None: d['kalan'] = (d['son_uz'] - r - R)/hiz
+        t = d['t']; top = bas + hizv*t; rel = top - poz; uz = np.linalg.norm(rel)
+        if t >= D0/hiz + 0.5 - 1e-12: return None
+        if uz < r + R: d['carpti'] = True; return None
+        th = np.degrees(2*np.arcsin(min(r/max(uz, r), 1)))
+        az = np.degrees(np.arctan2(rel[1], rel[0])); el = np.degrees(np.arcsin(rel[2]/uz))
+        if (top - poz) @ hizv > 0 and uz > 1.0: return None
+        d['son_uz'] = uz; d['t'] += DT
+        return th, az, el
+
+    beyin.calistir(kaynak, sure_max=5.0)
+    return dict(komut=beyin.komut, t_komut=beyin.t_karar, kalan_ms=None if d['kalan'] is None else d['kalan']*1000,
+                carpti=d['carpti'], **{f'n_{k}': v for k, v in beyin.spike_sayilari().items()})
+
+
+def test_hizli_dongu_birebir():
+    yavas = surucu(Beyin(tohum=1, **AYAR), phi=60, hiz=10)
+    hizli = surucu_hizli(Beyin(tohum=1, **AYAR), phi=60, hiz=10)
+    print('adim    :', yavas); print('calistir:', hizli)
+    for k in ['komut', 't_komut', 'kalan_ms', 'carpti']:
+        assert hizli[k] == yavas[k], k
+    for k in yavas:   # durma anında en fazla 0,1 ms fazladan adım atılabilir
+        if k.startswith('n_'): assert abs(hizli[k] - yavas[k]) <= 1, k
+
+
 def _orijinal_yukle():
     """drone/drone_kacis.py'yi pybullet/gym yerine sahte modüllerle yükle (drone sabit)."""
     class Env:
